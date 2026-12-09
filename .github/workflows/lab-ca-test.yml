@@ -4,7 +4,7 @@ on:
   push:
     paths:
       - 'iam/lab-ca/**'
-      - '.github/workflows/lab-ca.yml'
+      - '.github/workflows/lab-ca-test.yml'
 
 # Moindre privilège : le jeton du workflow ne peut que lire le dépôt.
 permissions:
