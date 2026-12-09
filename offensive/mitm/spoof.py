@@ -10,8 +10,8 @@ import time
 from scapy.all import ARP, Ether, srp, sendp, get_if_hwaddr
 
 IFACE  = "wlp0s20f3"
-PI_IP  = "192.168.50.182"     # broker Mosquitto (victime 1)
-ESP_IP = "192.168.50.223"     # capteur de température (victime 2)
+PI_IP  = "192.168.60.1"     # broker Mosquitto (victime 1)
+ESP_IP = "192.168.60.124"     # actionneur(victime 2)
 
 def get_mac(ip):
     """Résout la MAC réelle d'une IP via une requête ARP broadcast (op=1)."""

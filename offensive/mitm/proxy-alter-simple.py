@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-proxy.py — Proxy TCP transparent MITM pour MQTT.
+proxy-alter-simple.py — Proxy TCP transparent MITM pour MQTT.
 
 Termine la connexion de l'actionneur (.223) détournée par REDIRECT, ouvre sa
 propre connexion vers le vrai broker (.182), et relaie le flux découpant proprement les messages MQTT. 
@@ -17,9 +17,9 @@ Points clés :
     perdre d'octets ni désynchroniser le flux.
 
 Prérequis (en parallèle) :
-  - spoof.py qui tourne, ciblant .223 <-> .182
+  - spoof.py qui tourne, ciblant .124 <-> .1
   - net.ipv4.ip_forward=1
-  - règle REDIRECT : trafic .223 -> .182:1883 redirigé vers le port local 8888
+  - règle REDIRECT : trafic .124 -> .1:1883 redirigé vers le port local 8888
 Usage : sudo ./venv/bin/python3 proxy.py
 Arrêt : Ctrl+C
 Cadre : laboratoire isolé dont je suis propriétaire (usage pédagogique).
