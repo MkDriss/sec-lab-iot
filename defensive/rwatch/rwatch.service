@@ -1,0 +1,79 @@
+# Service systemd pour rwatch (IDS réseau) sur le Raspberry Pi du labo.
+#
+# Installation : voir DEPLOIEMENT.md dans ce dossier.
+#
+# Principes : moindre privilège (une seule capacité réseau, utilisateur dédié
+# non-root), secret via crédential systemd (jamais dans l'environnement ni dans
+# la config versionnée), et durcissement justifié ligne par ligne.
+
+[Unit]
+Description=rwatch — IDS réseau du labo sec-lab-iot
+Documentation=https://github.com/MkDriss/rwatch
+# Démarre une fois le réseau prêt (wlan0 configuré par hostapd/dnsmasq).
+After=network-online.target hostapd.service
+Wants=network-online.target
+
+[Service]
+Type=exec
+# Utilisateur dédié, sans shell ni home (créé à l'installation). rwatch ne
+# tourne JAMAIS en root.
+User=rwatch
+Group=rwatch
+
+# --- Privilèges réseau : le strict nécessaire (mesuré) ---
+# CAP_NET_RAW suffit pour capturer, y compris en mode promiscuité (vérifié sur
+# ce Pi). AmbientCapabilities l'accorde au processus ; CapabilityBoundingSet
+# plafonne : même un bug ne pourrait obtenir plus.
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+
+# --- Secret : jeton d'authentification HTTP ---
+# systemd lit /etc/rwatch/token (propriété de root) et le place dans un ramfs
+# privé au service, exposé via $CREDENTIALS_DIRECTORY. rwatch le lit grâce à
+# `credential = "token"` dans sa config. Le secret ne transite ni par
+# l'environnement hérité, ni par la config versionnée.
+LoadCredential=token:/etc/rwatch/token
+
+ExecStart=/usr/local/bin/rwatch --config /etc/rwatch/rwatch.toml --interface wlan0
+
+# --- Cycle de vie ---
+# rwatch intercepte SIGTERM : il vide sa file d'alertes puis quitte proprement.
+KillSignal=SIGTERM
+TimeoutStopSec=15
+# Redémarre s'il plante, mais pas en boucle folle.
+Restart=on-failure
+RestartSec=5
+
+# --- Durcissement (chaque ligne réduit ce qu'un rwatch compromis pourrait faire) ---
+# Empêche d'acquérir de nouveaux privilèges (setuid, etc.).
+NoNewPrivileges=true
+# Système de fichiers en lecture seule, /home inaccessible, /tmp privé.
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+# Pas de périphériques, d'horloge, de modules noyau, de cgroups, de clé noyau.
+PrivateDevices=true
+ProtectClock=true
+ProtectKernelModules=true
+ProtectKernelTunables=true
+ProtectKernelLogs=true
+ProtectControlGroups=true
+# Restreint les familles de sockets aux seules nécessaires (AF_PACKET pour la
+# capture, AF_INET/INET6 pour le POST HTTP ; AF_UNIX pour les crédentiels).
+RestrictAddressFamilies=AF_PACKET AF_INET AF_INET6 AF_UNIX
+# Pas de binaires setuid/setgid, pas de mémoire exécutable+inscriptible,
+# espaces de noms et realtime interdits.
+RestrictSUIDSGID=true
+MemoryDenyWriteExecute=true
+RestrictNamespaces=true
+RestrictRealtime=true
+LockPersonality=true
+# N'autorise que les appels système d'un service classique (bloque les familles
+# exotiques : @mount, @reboot, @swap, @debug...).
+SystemCallFilter=@system-service
+SystemCallErrorNumber=EPERM
+# rwatch n'écrit nulle part sur le disque (il émet sur stdout et en HTTP) ;
+# s'il faut un jour un dossier d'état, utiliser StateDirectory=rwatch.
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,21 @@
+# ARP-001 (empoisonnement ARP) pour le labo sec-lab-iot.
+#
+# Inventaire relevé le 2026-11-18 avec `rwatch -i wlan0 -v`, en observant la
+# séquence de démarrage RFC 5227 de chaque objet (sondes, puis annonces).
+
+[rules.arp_spoofing]
+# 300 s, justifié par la mesure du 2026-11-18 (voir MESURE-TTL.md) : plus long
+# silence observé 60 s (la caméra), soit une marge de 5 fois. Dans ce labo,
+# toutes les machines ont en plus une association de confiance (ci-dessous) :
+# le TTL ne s'applique qu'aux machines inconnues.
+binding_ttl_secs = 300
+
+# Toutes les machines du labo : MAC d'usine fixes, IP réservées dans dnsmasq.
+# Une usurpation de l'une d'elles est détectée dès la première trame, sans
+# dépendre de l'apprentissage. Toute modification de l'inventaire (objet
+# remplacé, nouvelle IP) doit être reportée ici ET dans dnsmasq.
+[rules.arp_spoofing.trusted]
+"192.168.60.1"   = "d8:3a:dd:fa:07:38"   # Pi : passerelle et broker MQTT (wlan0)
+"192.168.60.50"  = "c8:85:41:e3:fa:04"   # caméra (ESP32-CAM)
+"192.168.60.105" = "70:4b:ca:03:7d:74"   # capteur (DevKit #1, DHT22)
+"192.168.60.124" = "20:50:0d:29:e1:f0"   # actionneur (DevKit #2)

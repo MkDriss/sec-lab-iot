@@ -1,0 +1,25 @@
+# Configuration de rwatch pour le labo sec-lab-iot (Architecture 2).
+#
+# Déploiement sur le Raspberry Pi : /etc/rwatch/rwatch.toml et
+# /etc/rwatch/rules/, propriétaire root, droits 0644 (lisibles par rwatch,
+# modifiables par root seul : ces fichiers décident de ce que rwatch tient
+# pour légitime).
+#
+#     rwatch -C /etc/rwatch/rwatch.toml -i wlan0
+
+[capture]
+# Valeurs par défaut conservées, explicitées ici pour la relecture :
+# - filtre BPF "arp or ip or ip6" : l'ARP, et tout le trafic IP qui prouve
+#   qu'une machine est active ;
+# - mode promiscuité activé : indispensable sur ce point d'accès, sans lui le
+#   trafic direct entre deux stations est invisible (vérifié le 2026-11-18).
+promiscuous = true
+
+[rules]
+files = [
+    "rules/arp_spoofing.toml",
+]
+
+[output.http]
+endpoint = "http://192.168.8.182:8080/api/alerts"
+credential = "token"
