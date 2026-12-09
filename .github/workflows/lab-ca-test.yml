@@ -1,4 +1,4 @@
-name: Lab-CA Tests
+name: lab-ca
 
 on:
   push:
@@ -12,29 +12,26 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
+
 jobs:
   tests:
+    name: Tests
     runs-on: ubuntu-24.04
     defaults:
       run:
         working-directory: iam/lab-ca
-        # Sur un push, `inputs` est vide : on retombe sur ubuntu-24.04.
-        name: Tests (${{ inputs.runner || 'ubuntu-24.04' }})
-        runs-on: ${{ inputs.runner || 'ubuntu-24.04' }}
-        steps:
-          # Action épinglée par empreinte de commit (immuable), version en commentaire.
-          - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-            with:
-              persist-credentials: false
-          - name: Dépendances système
-            run: sudo apt-get update
-          - name: Toolchain Rust
-            run: |
-              rustup toolchain install stable --profile minimal -c rustfmt,clippy
-              rustup default stable
-          - name: Formatage
-            run: cargo fmt --check
-          - name: Lints (avertissements = erreurs)
-            run: cargo clippy --all-targets --locked -- -D warnings
-          - name: Tests
-            run: cargo test --locked
+    steps:
+      # Action épinglée par empreinte de commit (immuable), version en commentaire.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Toolchain Rust
+        run: |
+          rustup toolchain install stable --profile minimal -c rustfmt,clippy
+          rustup default stable
+      - name: Formatage
+        run: cargo fmt --check
+      - name: Lints (avertissements = erreurs)
+        run: cargo clippy --all-targets --locked -- -D warnings
+      - name: Tests
+        run: cargo test --locked
