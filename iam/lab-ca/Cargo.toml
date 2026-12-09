@@ -1,0 +1,16 @@
+[package]
+name = "lab-ca"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+getrandom = { version = "0.3", features = ["std"] }
+
+rcgen = "0.14"
+ring = "0.17"
+time = "0.3"
+
+[dev-dependencies]
+tempfile = "3.27.0"
+x509-parser = { version = "0.18.1", features = ["verify"] }
