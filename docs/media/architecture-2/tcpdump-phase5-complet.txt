@@ -1,0 +1,97 @@
+broker$ sudo tcpdump -ni wlan0 -e 'arp or port 1883 or port 80'
+tcpdump: verbose output suppressed, use -v[v]... for full protocol decode
+listening on wlan0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+13:23:33.145668 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:33.596235 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 78: 192.168.60.62.51474 > 192.168.60.50.80: Flags [SEW], seq 3383602834, win 65535, options [mss 1460,nop,wscale 6,nop,nop,TS val 2658162731 ecr 0,sackOK,eol], length 0
+13:23:33.602668 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 62: 192.168.60.50.80 > 192.168.60.62.51474: Flags [S.], seq 2000779156, ack 3383602835, win 5760, options [mss 1436,nop,nop,sackOK], length 0
+13:23:33.605812 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 54: 192.168.60.62.51474 > 192.168.60.50.80: Flags [.], ack 1, win 65535, length 0
+13:23:33.609153 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 454: 192.168.60.62.51474 > 192.168.60.50.80: Flags [P.], seq 1:401, ack 1, win 65535, length 400: HTTP: GET / HTTP/1.1
+13:23:33.669060 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 118: 192.168.60.50.80 > 192.168.60.62.51474: Flags [P.], seq 1:65, ack 401, win 5360, length 64: HTTP: HTTP/1.1 200 OK
+13:23:33.670691 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 1490: 192.168.60.50.80 > 192.168.60.62.51474: Flags [P.], seq 65:1501, ack 401, win 5360, length 1436: HTTP
+13:23:33.670703 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 1490: 192.168.60.50.80 > 192.168.60.62.51474: Flags [.], seq 1501:2937, ack 401, win 5360, length 1436: HTTP
+13:23:33.670710 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 1490: 192.168.60.50.80 > 192.168.60.62.51474: Flags [.], seq 2937:4373, ack 401, win 5360, length 1436: HTTP
+13:23:33.673622 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 54: 192.168.60.62.51474 > 192.168.60.50.80: Flags [.], ack 1501, win 65535, length 0
+13:23:33.673909 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 54: 192.168.60.62.51474 > 192.168.60.50.80: Flags [.], ack 2937, win 65535, length 0
+13:23:33.673919 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 54: 192.168.60.62.51474 > 192.168.60.50.80: Flags [.], ack 4373, win 65535, length 0
+13:23:33.820004 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 1490: 192.168.60.50.80 > 192.168.60.62.51474: Flags [.], seq 4373:5809, ack 401, win 5360, length 1436: HTTP
+13:23:33.820638 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 1490: 192.168.60.50.80 > 192.168.60.62.51474: Flags [.], seq 5809:7245, ack 401, win 5360, length 1436: HTTP
+13:23:33.820648 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 1490: 192.168.60.50.80 > 192.168.60.62.51474: Flags [.], seq 7245:8681, ack 401, win 5360, length 1436: HTTP
+13:23:33.820845 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 54: 192.168.60.62.51474 > 192.168.60.50.80: Flags [.], ack 7245, win 65535, length 0
+13:23:33.822523 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 54: 192.168.60.62.51474 > 192.168.60.50.80: Flags [.], ack 8681, win 65535, length 0
+13:23:33.851538 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 344: 192.168.60.50.80 > 192.168.60.62.51474: Flags [P.], seq 8681:8971, ack 401, win 5360, length 290: HTTP
+13:23:33.853867 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 54: 192.168.60.62.51474 > 192.168.60.50.80: Flags [.], ack 8971, win 65535, length 0
+13:23:33.864257 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 402: 192.168.60.62.51474 > 192.168.60.50.80: Flags [P.], seq 401:749, ack 8971, win 65535, length 348: HTTP: GET /status HTTP/1.1
+13:23:33.917010 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 124: 192.168.60.50.80 > 192.168.60.62.51474: Flags [P.], seq 8971:9041, ack 749, win 5012, length 70: HTTP: HTTP/1.1 200 OK
+13:23:33.917216 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 54: 192.168.60.62.51474 > 192.168.60.50.80: Flags [.], ack 9041, win 65535, length 0
+13:23:33.927212 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 1023: 192.168.60.50.80 > 192.168.60.62.51474: Flags [P.], seq 9041:10010, ack 749, win 5012, length 969: HTTP
+13:23:33.931940 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 54: 192.168.60.62.51474 > 192.168.60.50.80: Flags [.], ack 10010, win 65535, length 0
+13:23:34.169674 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:34.413714 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 87: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 2020685034:2020685067, ack 3719838006, win 5614, length 33
+13:23:34.413790 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 33, win 64059, length 0
+13:23:34.477065 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 84: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 33:63, ack 1, win 5614, length 30
+13:23:34.477127 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 63, win 64059, length 0
+13:23:35.292380 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:35.673663 d8:3a:dd:fa:07:38 > 06:ef:3e:03:09:65, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.62 tell 192.168.60.1, length 28
+13:23:35.691064 06:ef:3e:03:09:65 > d8:3a:dd:fa:07:38, ethertype ARP (0x0806), length 42: Reply 192.168.60.62 is-at 06:ef:3e:03:09:65, length 28
+13:23:36.313668 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:37.337660 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:38.380236 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:39.385665 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:39.413779 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 87: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 63:96, ack 1, win 5614, length 33
+13:23:39.413856 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 96, win 64059, length 0
+13:23:39.457783 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 84: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 96:126, ack 1, win 5614, length 30
+13:23:39.457845 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 126, win 64059, length 0
+13:23:39.949281 20:50:0d:29:e1:f0 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 56: 192.168.60.124.58292 > 192.168.60.1.1883: Flags [P.], seq 2330577777:2330577779, ack 2727011133, win 5747, length 2
+13:23:39.949426 d8:3a:dd:fa:07:38 > 20:50:0d:29:e1:f0, ethertype IPv4 (0x0800), length 56: 192.168.60.1.1883 > 192.168.60.124.58292: Flags [P.], seq 1:3, ack 2, win 64152, length 2
+13:23:40.168052 20:50:0d:29:e1:f0 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 54: 192.168.60.124.58292 > 192.168.60.1.1883: Flags [.], ack 3, win 5745, length 0
+13:23:40.409662 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:41.018978 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 56: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 126:128, ack 1, win 5614, length 2
+13:23:41.019047 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 128, win 64059, length 0
+13:23:41.019128 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 56: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [P.], seq 1:3, ack 128, win 64059, length 2
+13:23:41.068449 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 54: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [.], ack 3, win 5612, length 0
+13:23:41.453526 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:42.457660 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:43.481656 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:44.414878 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 87: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 128:161, ack 3, win 5612, length 33
+13:23:44.457673 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 161, win 64059, length 0
+13:23:44.467255 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 84: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 161:191, ack 3, win 5612, length 30
+13:23:44.467305 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 191, win 64059, length 0
+13:23:44.525743 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:45.529678 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:46.553662 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:47.605459 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:48.633660 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:49.433787 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 87: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 191:224, ack 3, win 5612, length 33
+13:23:49.433858 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 224, win 64059, length 0
+13:23:49.464521 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 84: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 224:254, ack 3, win 5612, length 30
+13:23:49.464570 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 254, win 64059, length 0
+13:23:49.657660 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:50.411491 20:50:0d:29:e1:f0 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 56: 192.168.60.124.58292 > 192.168.60.1.1883: Flags [P.], seq 2:4, ack 3, win 5745, length 2
+13:23:50.411636 d8:3a:dd:fa:07:38 > 20:50:0d:29:e1:f0, ethertype IPv4 (0x0800), length 56: 192.168.60.1.1883 > 192.168.60.124.58292: Flags [P.], seq 3:5, ack 4, win 64150, length 2
+13:23:50.655587 20:50:0d:29:e1:f0 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 54: 192.168.60.124.58292 > 192.168.60.1.1883: Flags [.], ack 5, win 5743, length 0
+13:23:50.780896 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:51.801660 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:52.825664 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:53.940891 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:54.429786 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 87: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 254:287, ack 3, win 5612, length 33
+13:23:54.429850 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 287, win 64059, length 0
+13:23:54.443056 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 84: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 287:317, ack 3, win 5612, length 30
+13:23:54.443106 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 317, win 64059, length 0
+13:23:54.969668 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:55.993663 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:56.041116 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 56: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 317:319, ack 3, win 5612, length 2
+13:23:56.041186 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 319, win 64059, length 0
+13:23:56.041271 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 56: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [P.], seq 3:5, ack 319, win 64059, length 2
+13:23:56.353298 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 54: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [.], ack 5, win 5610, length 0
+13:23:57.114789 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:58.137657 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:59.161660 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+13:23:59.419741 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 87: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 319:352, ack 5, win 5610, length 33
+13:23:59.465669 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 352, win 64059, length 0
+13:23:59.525783 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 84: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 352:382, ack 5, win 5610, length 30
+13:23:59.525835 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 382, win 64059, length 0
+13:24:00.276573 d8:3a:dd:fa:07:38 > ff:ff:ff:ff:ff:ff, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.104 tell 192.168.60.1, length 28
+^C
+90 packets captured
+90 packets received by filter
+0 packets dropped by kernel

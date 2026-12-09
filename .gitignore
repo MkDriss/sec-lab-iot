@@ -51,6 +51,7 @@ build/
 .env.*
 !.env.example
 *.pem
+*.key.pem
 *.key
 
 */include/secrets.h

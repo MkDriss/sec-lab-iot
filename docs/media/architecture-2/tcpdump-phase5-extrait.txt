@@ -1,0 +1,57 @@
+# ============================================================
+# Phase 5 — Preuve : le Pi (broker) voit TOUT le trafic des objets
+# Projet sec-lab-iot — Volet 2 (Défense & IAM) — Migration Architecture 2
+# ============================================================
+#
+# Capture : sudo tcpdump -ni wlan0 -e 'arp or port 1883 or port 80'
+# Hôte    : broker (Raspberry Pi 4 ; wlan0 = AP + passerelle = 192.168.60.1)
+# Date    : 2026-11-17
+#
+# NB : EXTRAIT REPRÉSENTATIF, sélectionné pour la lisibilité à partir de la
+#      capture complète (une seule session, 90 paquets, 13:23:33 -> 13:24:00).
+#      Les lignes ci-dessous sont VERBATIM, non modifiées, dans l'ordre
+#      chronologique d'origine ; seules les lignes de bruit ARP répétitif
+#      (le Pi qui résout le client absent .104) ont été écartées.
+#      Capture brute intégrale : voir tcpdump-phase5-complet.txt
+#
+# ------------------------------------------------------------
+# Acteurs (MAC -> rôle -> IP)
+# ------------------------------------------------------------
+#   d8:3a:dd:fa:07:38  = Pi / broker / passerelle          192.168.60.1
+#   70:4b:ca:03:7d:74  = ESP32 capteur    (esp32-037D74)   192.168.60.105
+#   20:50:0d:29:e1:f0  = ESP32 actionneur (esp32-29E1F0)   192.168.60.124
+#   c8:85:41:e3:fa:04  = ESP32-CAM        (esp32-E3FA04)   192.168.60.50
+#   06:ef:3e:03:09:65  = iPhone (client de test)           192.168.60.62
+#
+# ============================================================
+
+
+# --- HTTP : l'iPhone (.62) accède à la caméra (.50) SANS authentification ---
+# GET / puis GET /status, répondus "200 OK" : illustration de la vuln caméra
+# (OWASP I3). Visible DEPUIS le Pi uniquement parce que tout le trafic des
+# objets transite désormais par lui.
+13:23:33.609153 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 454: 192.168.60.62.51474 > 192.168.60.50.80: Flags [P.], seq 1:401, ack 1, win 65535, length 400: HTTP: GET / HTTP/1.1
+13:23:33.669060 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 118: 192.168.60.50.80 > 192.168.60.62.51474: Flags [P.], seq 1:65, ack 401, win 5360, length 64: HTTP: HTTP/1.1 200 OK
+13:23:33.864257 06:ef:3e:03:09:65 > c8:85:41:e3:fa:04, ethertype IPv4 (0x0800), length 402: 192.168.60.62.51474 > 192.168.60.50.80: Flags [P.], seq 401:749, ack 8971, win 65535, length 348: HTTP: GET /status HTTP/1.1
+13:23:33.917010 c8:85:41:e3:fa:04 > 06:ef:3e:03:09:65, ethertype IPv4 (0x0800), length 124: 192.168.60.50.80 > 192.168.60.62.51474: Flags [P.], seq 8971:9041, ack 749, win 5012, length 70: HTTP: HTTP/1.1 200 OK
+
+# --- MQTT : le capteur (.105) publie vers le broker (.1), port 1883 ---
+13:23:34.413714 70:4b:ca:03:7d:74 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 87: 192.168.60.105.54051 > 192.168.60.1.1883: Flags [P.], seq 2020685034:2020685067, ack 3719838006, win 5614, length 33
+13:23:34.413790 d8:3a:dd:fa:07:38 > 70:4b:ca:03:7d:74, ethertype IPv4 (0x0800), length 54: 192.168.60.1.1883 > 192.168.60.105.54051: Flags [.], ack 33, win 64059, length 0
+
+# --- ARP : le Pi (passerelle) résout l'un de ses clients (.62) ---
+13:23:35.673663 d8:3a:dd:fa:07:38 > 06:ef:3e:03:09:65, ethertype ARP (0x0806), length 42: Request who-has 192.168.60.62 tell 192.168.60.1, length 28
+13:23:35.691064 06:ef:3e:03:09:65 > d8:3a:dd:fa:07:38, ethertype ARP (0x0806), length 42: Reply 192.168.60.62 is-at 06:ef:3e:03:09:65, length 28
+
+# --- MQTT : l'actionneur (.124) dialogue avec le broker (.1), port 1883 ---
+13:23:39.949281 20:50:0d:29:e1:f0 > d8:3a:dd:fa:07:38, ethertype IPv4 (0x0800), length 56: 192.168.60.124.58292 > 192.168.60.1.1883: Flags [P.], seq 2330577777:2330577779, ack 2727011133, win 5747, length 2
+13:23:39.949426 d8:3a:dd:fa:07:38 > 20:50:0d:29:e1:f0, ethertype IPv4 (0x0800), length 56: 192.168.60.1.1883 > 192.168.60.124.58292: Flags [P.], seq 1:3, ack 2, win 64152, length 2
+
+
+# ============================================================
+# Lecture : sur wlan0 du broker cohabitent HTTP (caméra), MQTT (capteur +
+# actionneur) et ARP (résolution par la passerelle). En Architecture 1, le
+# flux HTTP iPhone -> caméra passait par le routeur SANS jamais toucher le Pi.
+# Ici il transite par le Pi => visibilité totale du trafic réseau, prérequis
+# direct de l'IDS (mois 4) et de l'enforcement de révocation (mois 5).
+# ============================================================
