@@ -97,7 +97,7 @@ Thumbs.db
 
 # File locks
 *.ulock
-*.lock
+# *.lock
 
 # Ignore object files
 *.o
