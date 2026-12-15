@@ -175,9 +175,9 @@ pub fn init_intermediate(
     eprintln!("{content}");
     eprintln!("  SHA-256      : {fingerprint}");
     eprintln!("  clé privée   : {} (0600)", key_out.display());
-    eprintln!("émetteur : {}", CN_ROOT);
+    eprintln!("  émetteur : {}", CN_ROOT);
     eprintln!("  certificat   : {}", cert_out.display());
-    eprintln!("\nla clé racine n'est plus nécessaire : éjecte le support hors ligne\n");
+    eprintln!("\nla clé racine n'est plus nécessaire : éjecte le support hors ligne");
     Ok(())
 }
 
@@ -310,8 +310,6 @@ mod tests {
             "unexpected error: {err}"
         );
     }
-
-    // ---------- generate_intermediate (7c) ----------
 
     #[test]
     fn intermediate_is_issued_and_signed_by_the_root() {
